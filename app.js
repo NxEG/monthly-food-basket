@@ -145,8 +145,8 @@ function notes(){
  $('#notes').innerHTML='<h2>ملاحظات</h2><p class="sub">حاجات لازم تعرفها قبل ما تعتمد على التقرير.</p>'+N.map(function(x){return '<div class="note'+(x[2]?' w':'')+'"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('');
 }
 /* ---------- tabs ---------- */
-function show(t){[].forEach.call(document.querySelectorAll('.pane'),function(p){p.hidden=p.id!==t});[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.tab===t)});if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);if(show.u)window.scrollTo(0,document.querySelector('.tabs').offsetTop);show.u=1}
+function show(t){[].forEach.call(document.querySelectorAll('.pane'),function(p){p.hidden=p.id!==t});[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.tab===t)});history.replaceState(null,'','#!'+t);if(show.u)window.scrollTo(0,document.querySelector('.tabs').offsetTop);show.u=1}
 $('#tabs').onclick=function(ev){var b=ev.target.closest('button');if(b)show(b.dataset.tab)};
 stats();basket();planView();altsView();notes();
-var h=location.hash.slice(1);if(['basket','plan','alts','notes'].indexOf(h)>-1)show(h);
+var h=location.hash.replace('#!','').replace('#','');if(['basket','plan','alts','notes'].indexOf(h)>-1)show(h);
 })();
